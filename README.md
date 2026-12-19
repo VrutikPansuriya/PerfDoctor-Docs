@@ -8,13 +8,11 @@ Real-time Unreal Engine 5 PIE profiler, 8-second Auto-Triage isolator, exact-fra
 * **Engine Versions:** Unreal Engine 5.8
 * **Platforms:** Windows (Win64)
 * **Dependencies:** Built-in **Niagara** plugin
-* **Modules:** `PerfDoctor` (Runtime), `PerfDoctorEditor` (Editor)
 
 ## Quick Start
 1. Enable the **Niagara** plugin in your project.
-2. Extract `PerfDoctor` into `<YourProject>/Plugins/PerfDoctor/`.
-3. Restart Unreal Editor and confirm **PerfDoctor** is active in **Edit > Plugins**.
-4. Open the **PerfDoctor** Nomad tab from the toolbar or run `PerfDoctor.Toggle` in PIE.
+2. Restart Unreal Editor and confirm **PerfDoctor** is active in **Edit > Plugins**.
+3. Open the **PerfDoctor** Nomad tab from the toolbar or run `PerfDoctor.Toggle` in PIE.
 
 ## Core Workflows
 * **Live Telemetry & Health Score:** Monitor Game, Render, GPU, and RHI timings, FPS budget presets, spike timeline markers, and `PerfDoctor.MiniHud`.
