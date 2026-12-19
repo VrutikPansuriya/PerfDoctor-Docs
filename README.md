@@ -19,7 +19,7 @@ Real-time Unreal Engine 5 PIE profiler, 8-second Auto-Triage isolator, exact-fra
 * **Auto-Triage (8s):** Isolate screen scale, shadows, Lumen, fog, and VFX costs automatically with full CVar restoration.
 * **Hitch Forensics:** Inspect GC pauses, per-frame spawns, UObject deltas, and unpooled VFX bursts on spike frames.
 * **Department Auditors:** Audit Ticks (with live throttle/mute), Animation/URO, Static Meshes, Decals, Textures/VRAM, Lighting/VSM, and VFX.
-* **3D Pins & Auto-Fixes:** Toggle `PerfDoctor.Pins`; run **Fix URO**, **Fix Shadows**, **Fix Fade**, or **Fix Light** with **Ctrl+Z** undo support.
+* **3D Pins & Auto-Fixes:** Toggle `PerfDoctor.Pins`; run **Fix URO**, **Fix Shadows**, **Fix Fade**, or **Fix Light** with undo support.
 * **Session Reports:** Auto-saves timestamped `.txt` summaries to `Saved/PerfDoctor/`.
 
 ## Console Commands
