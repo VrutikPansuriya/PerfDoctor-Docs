@@ -5,7 +5,7 @@ Real-time Unreal Engine 5 PIE profiler, 8-second Auto-Triage isolator, exact-fra
 > **Shipping Safety:** All profiling logic, Slate overlays, and diagnostic hooks are stripped from Shipping builds.
 
 ## Compatibility & Requirements
-* **Engine Versions:** Unreal Engine 5.8+
+* **Engine Versions:** Unreal Engine 5.8
 * **Platforms:** Windows (Win64)
 * **Dependencies:** Built-in **Niagara** plugin
 * **Modules:** `PerfDoctor` (Runtime), `PerfDoctorEditor` (Editor)
