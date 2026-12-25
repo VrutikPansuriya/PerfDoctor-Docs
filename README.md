@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="images/logo.png" alt="PerfDoctor Logo" width="128" />
+</p>
+
 # PerfDoctor v1.00 — Unreal Engine 5.8 Performance, Memory & GPU Intelligence Suite
 
 **PerfDoctor** is a native C++ real-time performance profiler, GPU Intelligence & Optimization Center, RAM/VRAM Memory Intelligence & Leak Detective, PULSE perceptual-utility & occlusion optimizer, hitch forensics recorder, 7-tab Editor optimizer suite, UE 5.6–5.8 Next-Gen renderer auditor, and shipping-safe runtime NPC/Actor optimizer built for Unreal Engine 5.8 (Win64).
