@@ -20,7 +20,7 @@
 9. [Multiplayer & Dedicated-Server Architecture](#9-multiplayer--dedicated-server-architecture)
 10. [Console Commands, CVars & Emergency Overrides](#10-console-commands-cvars--emergency-overrides)
 11. [Overhead, Saved Logs, Edge Cases, Troubleshooting & Updates](#11-overhead-saved-logs-edge-cases-troubleshooting--updates)
-12. [Recommended Optimization Workflow, FAQ & Changelog](#12-recommended-optimization-workflow-faq--changelog)
+12. [Recommended Optimization Workflow & FAQ](#12-recommended-optimization-workflow--faq)
 
 ---
 
@@ -459,7 +459,7 @@ Lightweight 4-wave NPC optimizer with defaults `Close <= 15m`, `Mid <= 30m` (`20
 
 ---
 
-## 12. Recommended Optimization Workflow, FAQ & Changelog
+## 12. Recommended Optimization Workflow & FAQ
 
 ### Recommended Optimization Workflow
 1. **Measure (~2 min):** Open **Tools → PerfDoctor ▸ PerfDoctor Window**, select your target budget preset, and start PIE.
@@ -477,11 +477,3 @@ Lightweight 4-wave NPC optimizer with defaults `Close <= 15m`, `Mid <= 30m` (`20
 - **Does it support World Partition and large open worlds?** Yes. Runtime components manage timers cleanly in `BeginPlay`/`EndPlay` as cells stream in and out, and the `OpenWorld` preset scales across 5 tiers from `15 m` to `150+ m`.
 - **Can I use Unreal's `AnimationBudgetAllocator` alongside PerfDoctor?** Yes. `UPerfDoctorUniversalOptimizer` auto-detects meshes managed by `AnimationBudgetAllocator` and skips animation overrides on them while still optimizing other pillars (Tick, Movement, Net, Audio, Physics).
 - **Is full C++ source code included?** Yes. PerfDoctor ships as a C++ plugin (`PerfDoctor`, `PerfDoctorCrowd`, and `PerfDoctorEditor` modules) with full source code you can inspect or extend.
-
-### Changelog — v1.00
-- **Live 8-Tab Slate Profiler:** `Overview | Hitches | CPU | GPU | RAM | VFX | PULSE | Reports` with four-lane frame pipeline telemetry, `GRD S–D` Health Score (capped at `<= 81` above 115% frame budget), platform budget presets (`PC 60`, `Comp 120`, `Console 60`, `Deck 40`), 6-stage Auto-Triage Wizard, Manual Isolation Tests, and exact-frame Hitch Forensics.
-- **GPU Optimizer (`GPU → Intelligence` & `VRAM & Streaming`):** Real-time GPU bottleneck classification, measured vs. estimated pass attribution, Shader & PSO hitch correlation, PIE/Standalone diagnostic viewmode toggles, Bottleneck-Aware GPU Governor, 4s+4s GPU A/B Experiment Lab, Visual Before/After Viewport Validator (PSNR + camera drift check), and dedicated RHI VRAM diagnostics separate from System RAM.
-- **RAM Manager (`RAM` Tab):** Live process RAM & allocator telemetry, 90s median-filtered OLS + R² forecasting, Auto-RAM Guard, Snapshot Checkpoints with Automatic Asset Memory Diff, bounded read-only Reference Chain Inspector, Leak Survivor Analysis, Quick/Standard/Extended Memory A/B Lab, Self-Overhead Monitor, and filterable Memory Time Machine.
-- **Crowd Animation & PULSE:** Updated 4-wave Crowd modes (`Low`, `Balanced`, `Max`, `Custom`) plus PULSE perceptual-utility LOD & occlusion controls.
-- **Consolidated Editor Suite (`Tools → PerfDoctor ▸`):** Seven standalone Editor Optimizer tabs (including upgraded HISM Batcher with `Nanite (Auto)` / `HISM` / `ISM` classification and accurate Before→After draw-call counts), Editor Analysis & Clean Up audits, and UE 5.6–5.8 Next-Gen Renderer Auditor.
-- **Shipping-Safe Runtime Optimization:** `UPerfDoctorUniversalOptimizer` (4 built-in presets + custom `UPerfDoctorOptPreset` DataAssets, Foreign-Write Guard, GAS/LeaderPose/AnimBudget exclusions, `pd.*` CVars, CSV/JSON A/B benchmark capture) and `UPerfDoctorNpcOptimizerComponent` (4-wave NPC/Paper2D optimizer with single-bool multiplayer sync and non-destructive Debug Mode).
