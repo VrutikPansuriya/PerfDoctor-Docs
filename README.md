@@ -1,9 +1,9 @@
-# PerfDoctor v1.0 — Unreal Engine 5.8 Performance, Memory & GPU Intelligence Suite
+# PerfDoctor v1.00 — Unreal Engine 5.8 Performance, Memory & GPU Intelligence Suite
 
 **PerfDoctor** is a native C++ real-time performance profiler, GPU Intelligence & Optimization Center, RAM/VRAM Memory Intelligence & Leak Detective, PULSE perceptual-utility & occlusion optimizer, hitch forensics recorder, 7-tab Editor optimizer suite, UE 5.6–5.8 Next-Gen renderer auditor, and shipping-safe runtime NPC/Actor optimizer built for Unreal Engine 5.8 (Win64).
 
 - **Author:** Vrutik Pansuriya ([Portfolio](https://vrutikpansuriya.github.io/vrutik-portfolio/))
-- **Version:** `1.0.0`
+- **Version:** `1.00`
 - **Documentation:** [GitHub Docs](https://github.com/VrutikPansuriya/PerfDoctor-Docs) | **Support:** [Issue Tracker](https://github.com/VrutikPansuriya/PerfDoctor-Docs/issues)
 
 ---
@@ -11,8 +11,8 @@
 ## Table of Contents
 1. [Compatibility, Requirements & First-Time Setup](#1-compatibility-requirements--first-time-setup)
 2. [Live 8-Tab Profiler, Platform Budgets & Recommended Keybinds](#2-live-8-tab-profiler-platform-budgets--recommended-keybinds)
-3. [GPU Optimizer 2.0 — GPU Intelligence, Governor & Visual Validation](#3-gpu-optimizer-20--gpu-intelligence-governor--visual-validation)
-4. [RAM Manager 2.1 — Memory Intelligence, Attribution & Leak Detective](#4-ram-manager-21--memory-intelligence-attribution--leak-detective)
+3. [GPU Optimizer — GPU Intelligence, Governor & Visual Validation](#3-gpu-optimizer--gpu-intelligence-governor--visual-validation)
+4. [RAM Manager — Memory Intelligence, Attribution & Leak Detective](#4-ram-manager--memory-intelligence-attribution--leak-detective)
 5. [Health Score Formula & Grading Transparency](#5-health-score-formula--grading-transparency)
 6. [Auto-Triage Technical Specification & Manual Tests](#6-auto-triage-technical-specification--manual-tests)
 7. [Seven Dedicated Editor Optimizer Tabs & Project Clean Up](#7-seven-dedicated-editor-optimizer-tabs--project-clean-up)
@@ -43,7 +43,7 @@
 4. Restart Unreal Editor and verify the **PerfDoctor** toolbar button and consolidated **Tools → PerfDoctor ▸** submenu load cleanly.
 
 ### Architecture Split (Non-Shipping vs. Shipping-Safe)
-- **Non-Shipping (`#if !UE_BUILD_SHIPPING`)**: Live 8-tab Slate profiler, GPU Optimizer 2.0, RAM Manager 2.1, Hitch Forensics recorder, 8-second Auto-Triage isolation benchmark, 3D Viewport Pins, Mini-HUD Pill, UE 5.6–5.8 Next-Gen Renderer Auditor, and all 7 standalone Editor optimizer tabs. Completely compiled out of Shipping builds (`0 ms` profiler overhead in Shipping).
+- **Non-Shipping (`#if !UE_BUILD_SHIPPING`)**: Live 8-tab Slate profiler, GPU Optimizer, RAM Manager, Hitch Forensics recorder, 8-second Auto-Triage isolation benchmark, 3D Viewport Pins, Mini-HUD Pill, UE 5.6–5.8 Next-Gen Renderer Auditor, and all 7 standalone Editor optimizer tabs. Completely compiled out of Shipping builds (`0 ms` profiler overhead in Shipping).
 - **Shipping-Safe (All Build Configurations)**: `UPerfDoctorUniversalOptimizer`, `UPerfDoctorNpcOptimizerComponent`, `UPerfDoctorOptPreset` DataAssets, `PerfDoctorCrowd` runtime systems, global `pd.*` console variables, and automated CSV/JSON A/B benchmark capture.
 
 ---
@@ -79,15 +79,15 @@ No default keyboard shortcut (such as `F9`) is bound out of the box to avoid col
 | **Overview** | Role filter (`All`, `Programmer`, `TechArt`, `Environment`, `VFX`, `LeadQA`) | Bottleneck verdict banner, UE5 **four-lane frame pipeline** (Game, Render, and RHI CPU threads + GPU hardware lane), clickable timeline with hitch markers, 8-second **Auto-Triage Wizard** (`Baseline → HalfRes → Shadows → Lumen → Fog → VFX`), **Manual Isolation Tests**, and department-tagged Diagnosis & Action Plan cards. |
 | **Hitches** | Hover-frozen forensics list | Records every frame spike (`>= 1.75x` budget, `0.5s` cooldown) with root cause (GC pause, actor spawns, UObject allocations, VFX bursts, PSO/shader compilation), duration, spawned actor names, and click-to-jump from the Overview timeline. |
 | **CPU** | `Ticks` · `Anim / URO` · `Crowd Custom` | **Ticks:** Audits every-frame Actor & Component ticks with live `0.1s` throttling, class muting, and delta Game ms tracking. **Anim / URO:** Audits URO, Fixed Bounds, Offscreen ticking, MT AnimBPs, Root Motion, 1-LOD meshes, VSM shadow casters, AnimBudget (`1.0 ms` / `2.0 ms`), and live 4-wave Crowd modes (**`Low`**, **`Balanced`**, **`Max`**, **`Custom`**) with `.ini` export. |
-| **GPU** | `Intelligence` · `Meshes` · `Decals` · `Textures` · `Lighting` · `VRAM & Streaming` | **Intelligence:** GPU Optimizer 2.0 bottleneck classifier, pass attribution, PSO/shader hitch tracking, runtime diagnostic viewmodes, Bottleneck-Aware GPU Governor, GPU A/B Experiment Lab, and Visual Before/After Validator. **Meshes:** Repeated HISM candidates, high material-slot meshes, missing LODs, small shadow casters. **Decals:** Active count, infinite-lifespan decals, large overdraw (`>= 250 cm`). **Textures:** Pixel format + Resident vs. Full-Mip size breakdown, In-Level vs. All Loaded scope, 4K+, Raw uncompressed, No Mips, NPOT, RT2D. **Lighting:** Dynamic shadow lights, overlapping light spheres, missing `MaxDrawDistance`, movable VSM invalidators, Next-Gen summary banner. **VRAM & Streaming:** Dedicated RHI VRAM telemetry, pool saturation/over-budget diagnostics, and texture streaming pool controls. |
-| **RAM** | `Overview & Guard` · `Snapshots & Diff` · `Leak Detective` · `Asset Auditor` · `Time Machine & Lab` | **RAM Manager 2.1:** Live process RAM & allocator telemetry, 90s OLS + R² memory forecasting, Auto-RAM Guard, Snapshot Checkpoints with Automatic Asset Memory Diff, Bounded Read-Only Reference Chain Inspector, Advanced Leak Survivor Analysis, Quick/Standard/Extended Memory A/B Lab, Self-Overhead Monitor, and filterable Memory Time Machine. |
+| **GPU** | `Intelligence` · `Meshes` · `Decals` · `Textures` · `Lighting` · `VRAM & Streaming` | **Intelligence:** GPU Optimizer bottleneck classifier, pass attribution, PSO/shader hitch tracking, runtime diagnostic viewmodes, Bottleneck-Aware GPU Governor, GPU A/B Experiment Lab, and Visual Before/After Validator. **Meshes:** Repeated HISM candidates, high material-slot meshes, missing LODs, small shadow casters. **Decals:** Active count, infinite-lifespan decals, large overdraw (`>= 250 cm`). **Textures:** Pixel format + Resident vs. Full-Mip size breakdown, In-Level vs. All Loaded scope, 4K+, Raw uncompressed, No Mips, NPOT, RT2D. **Lighting:** Dynamic shadow lights, overlapping light spheres, missing `MaxDrawDistance`, movable VSM invalidators, Next-Gen summary banner. **VRAM & Streaming:** Dedicated RHI VRAM telemetry, pool saturation/over-budget diagnostics, and texture streaming pool controls. |
+| **RAM** | `Overview & Guard` · `Snapshots & Diff` · `Leak Detective` · `Asset Auditor` · `Time Machine & Lab` | **RAM Manager:** Live process RAM & allocator telemetry, 90s OLS + R² memory forecasting, Auto-RAM Guard, Snapshot Checkpoints with Automatic Asset Memory Diff, Bounded Read-Only Reference Chain Inspector, Advanced Leak Survivor Analysis, Quick/Standard/Extended Memory A/B Lab, Self-Overhead Monitor, and filterable Memory Time Machine. |
 | **VFX** | `All`, `No EffectType`, `Lights`, `Overdraw`, `Unpooled` | Profiles active Niagara & Cascade systems, CPU/GPU emitter counts, exact reconciled particle totals, missing EffectTypes, particle lights, overdraw radii, and unpooled components with per-system live mute + GPU/Game ms delta banner. |
 | **PULSE** | `Range: 20m / 30m / 50m` · Occlusion & Freeze Camera controls | Perceptual-Utility LOD & Occlusion Engine (`PerfDoctor.PULSE.*`) with live culling camera preview, frustum/occlusion cone toggles, GPU occlusion HZB visualization, and real-time tier distribution telemetry. |
 | **Reports** | Auto-saves at `30s` to `Saved/PerfDoctor/` | Session averages, 1% Low FPS, peak Game/Render/GPU ms, peak draw calls, VFX/RAM peaks, Save/Open Log, Reset Session, and complete live Console Commands & CVars quick reference. |
 
 ---
 
-## 3. GPU Optimizer 2.0 — GPU Intelligence, Governor & Visual Validation
+## 3. GPU Optimizer — GPU Intelligence, Governor & Visual Validation
 
 Integrated into **GPU → Intelligence** (preserving all existing Meshes, Decals, Textures, Lighting, and VRAM & Streaming sub-tabs):
 
@@ -100,7 +100,7 @@ Integrated into **GPU → Intelligence** (preserving all existing Meshes, Decals
 
 ---
 
-## 4. RAM Manager 2.1 — Memory Intelligence, Attribution & Leak Detective
+## 4. RAM Manager — Memory Intelligence, Attribution & Leak Detective
 
 Integrated into the **RAM** tab (positioned ahead of VFX so **Reports** remains last):
 
@@ -379,14 +379,14 @@ Lightweight 4-wave NPC optimizer with defaults `Close <= 15m`, `Mid <= 30m` (`20
 | `PerfDoctor.VfxOverdrawRadiusCm` | `350.0` | Bounding-radius threshold (cm, clamped `50–5000`) for VFX overdraw flagging. | `PerfDoctor.VfxOverdrawRadiusCm 350` |
 | `PerfDoctor.SessionLogDurationSec` | `30.0` | Auto-save interval (seconds) for session logs in `Saved/PerfDoctor/`. | `PerfDoctor.SessionLogDurationSec 30` |
 
-### GPU Optimizer 2.0 Commands (Non-Shipping)
+### GPU Optimizer Commands (Non-Shipping)
 | Command | Default | Description & Values | Reset / Example |
 | :--- | :--- | :--- | :--- |
-| `PerfDoctor.GPU.Status` | — | Print GPU Optimizer 2.0 bottleneck classification, percentiles (Mean/P95/P99, 1% Low), PSO state, and Governor status. | `PerfDoctor.GPU.Status` |
+| `PerfDoctor.GPU.Status` | — | Print GPU Optimizer bottleneck classification, percentiles (Mean/P95/P99, 1% Low), PSO state, and Governor status. | `PerfDoctor.GPU.Status` |
 | `PerfDoctor.GPU.Governor [0\|1]` | `0` | Enable or disable the Bottleneck-Aware GPU Governor (acts only when GPU-bound; pauses when CPU-bound). | `PerfDoctor.GPU.Governor 1` / Reset: `0` |
 | `PerfDoctor.GPU.Restore` | — | Restore all GPU Governor CVars and reset the viewport diagnostic viewmode to `Lit`. | `PerfDoctor.GPU.Restore` |
 
-### RAM Manager 2.1 Commands (Non-Shipping)
+### RAM Manager Commands (Non-Shipping)
 | Command | Default | Description & Values | Reset / Example |
 | :--- | :--- | :--- | :--- |
 | `PerfDoctor.RAM.GC` | — | Purge unused assets and run full Garbage Collection with freed-MB delta tracking. | `PerfDoctor.RAM.GC` |
@@ -434,7 +434,7 @@ Lightweight 4-wave NPC optimizer with defaults `Close <= 15m`, `Mid <= 30m` (`20
 ## 11. Overhead, Saved Logs, Edge Cases, Troubleshooting & Updates
 
 ### Diagnostic vs. Shipping Runtime Overhead
-- **Non-Shipping Diagnostics (`#if !UE_BUILD_SHIPPING`):** Stripped completely from Shipping builds (`0 ms` / `0 bytes`). In Editor/PIE, Auto Audit runs a periodic world scan every `5.0s`; turning Auto Audit **OFF** switches to manual **Audit** clicks for near-zero idle overhead. RAM Manager 2.1 includes a live **Self-Overhead Monitor** (`Light`, `Balanced`, `Deep`, `Full`) so you can verify PerfDoctor's own sampling cost directly.
+- **Non-Shipping Diagnostics (`#if !UE_BUILD_SHIPPING`):** Stripped completely from Shipping builds (`0 ms` / `0 bytes`). In Editor/PIE, Auto Audit runs a periodic world scan every `5.0s`; turning Auto Audit **OFF** switches to manual **Audit** clicks for near-zero idle overhead. RAM Manager includes a live **Self-Overhead Monitor** (`Light`, `Balanced`, `Deep`, `Full`) so you can verify PerfDoctor's own sampling cost directly.
 - **Shipping-Safe Runtime Components:** `UPerfDoctorUniversalOptimizer` and `UPerfDoctorNpcOptimizerComponent` have **zero `TickComponent` cost**, running on staggered `FTimerHandle` intervals (`0.25s` default) with `pd.TransitionBudgetPerFrame = 24`. Live crowd mode processes meshes in time-sliced batches (`64 meshes/frame`). Measure exact ms impact on your own scene and target hardware using `StartABBenchmarkCapture()`.
 
 ### Saved Log & Benchmark Export Formats
@@ -478,10 +478,10 @@ Lightweight 4-wave NPC optimizer with defaults `Close <= 15m`, `Mid <= 30m` (`20
 - **Can I use Unreal's `AnimationBudgetAllocator` alongside PerfDoctor?** Yes. `UPerfDoctorUniversalOptimizer` auto-detects meshes managed by `AnimationBudgetAllocator` and skips animation overrides on them while still optimizing other pillars (Tick, Movement, Net, Audio, Physics).
 - **Is full C++ source code included?** Yes. PerfDoctor ships as a C++ plugin (`PerfDoctor`, `PerfDoctorCrowd`, and `PerfDoctorEditor` modules) with full source code you can inspect or extend.
 
-### Changelog — v1.0.0
+### Changelog — v1.00
 - **Live 8-Tab Slate Profiler:** `Overview | Hitches | CPU | GPU | RAM | VFX | PULSE | Reports` with four-lane frame pipeline telemetry, `GRD S–D` Health Score (capped at `<= 81` above 115% frame budget), platform budget presets (`PC 60`, `Comp 120`, `Console 60`, `Deck 40`), 6-stage Auto-Triage Wizard, Manual Isolation Tests, and exact-frame Hitch Forensics.
-- **GPU Optimizer 2.0 (`GPU → Intelligence` & `VRAM & Streaming`):** Real-time GPU bottleneck classification, measured vs. estimated pass attribution, Shader & PSO hitch correlation, PIE/Standalone diagnostic viewmode toggles, Bottleneck-Aware GPU Governor, 4s+4s GPU A/B Experiment Lab, Visual Before/After Viewport Validator (PSNR + camera drift check), and dedicated RHI VRAM diagnostics separate from System RAM.
-- **RAM Manager 2.1 (`RAM` Tab):** Live process RAM & allocator telemetry, 90s median-filtered OLS + R² forecasting, Auto-RAM Guard, Snapshot Checkpoints with Automatic Asset Memory Diff, bounded read-only Reference Chain Inspector, Leak Survivor Analysis, Quick/Standard/Extended Memory A/B Lab, Self-Overhead Monitor, and filterable Memory Time Machine.
+- **GPU Optimizer (`GPU → Intelligence` & `VRAM & Streaming`):** Real-time GPU bottleneck classification, measured vs. estimated pass attribution, Shader & PSO hitch correlation, PIE/Standalone diagnostic viewmode toggles, Bottleneck-Aware GPU Governor, 4s+4s GPU A/B Experiment Lab, Visual Before/After Viewport Validator (PSNR + camera drift check), and dedicated RHI VRAM diagnostics separate from System RAM.
+- **RAM Manager (`RAM` Tab):** Live process RAM & allocator telemetry, 90s median-filtered OLS + R² forecasting, Auto-RAM Guard, Snapshot Checkpoints with Automatic Asset Memory Diff, bounded read-only Reference Chain Inspector, Leak Survivor Analysis, Quick/Standard/Extended Memory A/B Lab, Self-Overhead Monitor, and filterable Memory Time Machine.
 - **Crowd Animation & PULSE:** Updated 4-wave Crowd modes (`Low`, `Balanced`, `Max`, `Custom`) plus PULSE perceptual-utility LOD & occlusion controls.
 - **Consolidated Editor Suite (`Tools → PerfDoctor ▸`):** Seven standalone Editor Optimizer tabs (including upgraded HISM Batcher with `Nanite (Auto)` / `HISM` / `ISM` classification and accurate Before→After draw-call counts), Editor Analysis & Clean Up audits, and UE 5.6–5.8 Next-Gen Renderer Auditor.
 - **Shipping-Safe Runtime Optimization:** `UPerfDoctorUniversalOptimizer` (4 built-in presets + custom `UPerfDoctorOptPreset` DataAssets, Foreign-Write Guard, GAS/LeaderPose/AnimBudget exclusions, `pd.*` CVars, CSV/JSON A/B benchmark capture) and `UPerfDoctorNpcOptimizerComponent` (4-wave NPC/Paper2D optimizer with single-bool multiplayer sync and non-destructive Debug Mode).
