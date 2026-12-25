@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="images/logo.png" alt="PerfDoctor Logo" width="128" />
+  <img src="Icon128.png" alt="PerfDoctor Logo" width="128" />
 </p>
 
 # PerfDoctor v1.00 — Unreal Engine 5.8 Performance, Memory & GPU Intelligence Suite
