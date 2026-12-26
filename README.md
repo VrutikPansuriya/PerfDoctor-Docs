@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="Icon128.png" alt="PerfDoctor Logo" width="128" />
-</p>
-
 # PerfDoctor v1.00 — Unreal Engine 5.8 Performance, Memory & GPU Intelligence Suite
 
 **PerfDoctor** is a native C++ real-time performance profiler, GPU Intelligence & Optimization Center, RAM/VRAM Memory Intelligence & Leak Detective, PULSE perceptual-utility & occlusion optimizer, hitch forensics recorder, 7-tab Editor optimizer suite, UE 5.6–5.8 Next-Gen renderer auditor, and shipping-safe runtime NPC/Actor optimizer built for Unreal Engine 5.8 (Win64).
@@ -10,7 +6,6 @@
 - **Version:** `1.00`
 - **Documentation:** [GitHub Docs](https://github.com/VrutikPansuriya/PerfDoctor-Docs) | **Support:** [Issue Tracker](https://github.com/VrutikPansuriya/PerfDoctor-Docs/issues)
 
-![PerfDoctor Live Profiler Overview](images/overview.png)
 
 ---
 
@@ -91,15 +86,12 @@ No default keyboard shortcut (such as `F9`) is bound out of the box to avoid col
 | **PULSE** | `Range: 20m / 30m / 50m` · Occlusion & Freeze Camera controls | Perceptual-Utility LOD & Occlusion Engine (`PerfDoctor.PULSE.*`) with live culling camera preview, frustum/occlusion cone toggles, GPU occlusion HZB visualization, and real-time tier distribution telemetry. |
 | **Reports** | Auto-saves at `30s` to `Saved/PerfDoctor/` | Session averages, 1% Low FPS, peak Game/Render/GPU ms, peak draw calls, VFX/RAM peaks, Save/Open Log, Reset Session, and complete live Console Commands & CVars quick reference. |
 
-![CPU & Live 4-Wave Crowd Optimizer](images/cpu-crowd.png)
 
-![PULSE Perceptual-Utility LOD & Occlusion Engine](images/pulse.png)
 
 ---
 
 ## 3. GPU Optimizer — GPU Intelligence, Governor & Visual Validation
 
-![GPU Optimizer Intelligence, Governor & Visual Validator](images/gpu-intelligence.png)
 
 Integrated into **GPU → Intelligence** (preserving all existing Meshes, Decals, Textures, Lighting, and VRAM & Streaming sub-tabs):
 
@@ -114,7 +106,6 @@ Integrated into **GPU → Intelligence** (preserving all existing Meshes, Decals
 
 ## 4. RAM Manager — Memory Intelligence, Attribution & Leak Detective
 
-![RAM Manager Overview & Auto-Guard](images/ram-manager.png)
 
 Integrated into the **RAM** tab (positioned ahead of VFX so **Reports** remains last):
 
@@ -188,13 +179,10 @@ Accessible under **Tools → PerfDoctor ▸ Editor Optimizers**, six tabs provid
 | **6. Material & Overdraw Auditor** | Read-Only Diagnostic | Non-destructive | Shader instruction counts reflect the active preview feature level. |
 | **7. Animation & Skeletal Mesh Optimizer** | Level / PIE `USkeletalMeshComponent` | Full `Ctrl+Z` (Editor); temporary (PIE) | Fixed Bounds auto-skip physics-simulating meshes; Player Pawns are excluded by default. |
 
-![Standalone HISM Batcher](images/hism-batcher.png)
 
 ### Project & Editor Audit — Findings Catalog
 
-![Project & Editor Audit — Severity Findings](images/audit-findings.png)
 
-![Project & Editor Audit — Offline Memory Analyzer](images/memory-analyzer.png)
 | Finding Check | Severity & Default Threshold | Owner Scope | Undoable Auto-Fix (Single & Batch) |
 | :--- | :--- | :--- | :--- |
 | **Excessive Triangles / Nanite Candidate** | Critical (`> 50k` tris, non-Nanite; `MaxMeshTriangles`) / Minor (`>= 15k` tris; `NaniteCandidateMinTris`) | Asset (`StaticMesh`) | Yes — `EnableNanite` (`FScopedTransaction`; save asset) |
