@@ -2,9 +2,9 @@
 
 **PerfDoctor** is a native C++ real-time performance profiler, GPU Intelligence & Optimization Center, RAM/VRAM Memory Intelligence & Leak Detective, PULSE perceptual-utility & occlusion optimizer, hitch forensics recorder, 7-tab Editor optimizer suite, UE 5.6–5.8 Next-Gen renderer auditor, and shipping-safe runtime NPC/Actor optimizer built for Unreal Engine 5.8 (Win64).
 
-- **Author:** Vrutik Pansuriya ([Portfolio](https://vrutikpansuriya.github.io/vrutik-portfolio/))
+- **Publisher:** VPGameTech — Created by Vrutik Pansuriya ([Portfolio](https://vrutikpansuriya.github.io/vrutik-portfolio/))
 - **Version:** `1.00`
-- **Documentation:** [GitHub Docs](https://github.com/VrutikPansuriya/PerfDoctor-Docs) | **Support:** [Issue Tracker](https://github.com/VrutikPansuriya/PerfDoctor-Docs/issues)
+- **Documentation:** [GitHub Docs](https://github.com/VrutikPansuriya/PerfDoctor-Docs) | **Support:** [Issue Tracker](https://github.com/VrutikPansuriya/PerfDoctor-Docs/issues) | [contact.vpgametech@gmail.com](mailto:contact.vpgametech@gmail.com)
 
 
 ---
@@ -485,3 +485,8 @@ Lightweight 4-wave NPC optimizer with defaults `Close <= 15m`, `Mid <= 30m` (`20
 - **Does it support World Partition and large open worlds?** Yes. Runtime components manage timers cleanly in `BeginPlay`/`EndPlay` as cells stream in and out, and the `OpenWorld` preset scales across 5 tiers from `15 m` to `150+ m`.
 - **Can I use Unreal's `AnimationBudgetAllocator` alongside PerfDoctor?** Yes. `UPerfDoctorUniversalOptimizer` auto-detects meshes managed by `AnimationBudgetAllocator` and skips animation overrides on them while still optimizing other pillars (Tick, Movement, Net, Audio, Physics).
 - **Is full C++ source code included?** Yes. PerfDoctor ships as a C++ plugin (`PerfDoctor`, `PerfDoctorCrowd`, and `PerfDoctorEditor` modules) with full source code you can inspect or extend.
+## Support & License
+- **Publisher:** VPGameTech
+- **Email Support:** [contact.vpgametech@gmail.com](mailto:contact.vpgametech@gmail.com)
+- **Documentation & Issue Tracker:** https://github.com/VrutikPansuriya/PerfDoctor-Docs
+- **Copyright:** Copyright (c) 2026 VPGameTech (Vrutik Pansuriya). All Rights Reserved. Distributed under the Fab / Unreal Engine Marketplace Standard EULA.
